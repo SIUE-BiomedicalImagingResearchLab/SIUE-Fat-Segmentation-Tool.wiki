@@ -1,3 +1,10 @@
+# Table of Contents
+* [What is Visceral Fat Validation](#what-is-visceral-fat-validation)
+* [Opening File](#opening-files)
+* [Loading Tracing Data](#loading-tracing-data)
+* [Views](#views)
+* [Tips](#tips)
+
 # What is Visceral Fat Validation
 Visceral Fat Validation is a program made to load in MRI images (in the form of NIFTI files) and allows the user to trace different depots of fat on the MRI images. These tracings can be saved and analyzed at a later time in a simple to understand text format.
 
