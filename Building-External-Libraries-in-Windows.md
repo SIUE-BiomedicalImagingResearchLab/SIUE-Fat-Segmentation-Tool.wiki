@@ -1,15 +1,34 @@
-This guide will explain how to install the required external libraries necessary to build this application. Qt Creator is a development framework that **utilizes** the compiler to compile the application. Thus, it is important to know what compiler Qt Creator is using to build the application so the libraries can be *built with the same compiler*.
+# Overview
+This guide will explain how to install the required external libraries necessary to build VisceralFatValidation. Qt Creator is a development framework that **utilizes** the compiler to compile the application. Thus, it is important to know what compiler Qt Creator is using to build the application so the libraries can be *built with the same compiler*.
 
-To find this out, open Qt Creator and select Tools->Options->Build & Run->Kits tab. The kits listed are the possible compilers that Qt Creator can use to compile the application. Pick which compiler you would like to use and stick with it when compiling these libraries. Some examples include Visual Studio(MSVC) 2015 32-bit, Visual Studio 2015 64-bit, MinGW 32-bit, MinGW 64-bit. 
+To find this out, open Qt Creator and select Tools->Options->Build & Run->Kits tab. The kits listed are the possible compilers that Qt Creator can use to compile the application. Pick which compiler you would like to use and stick with it when compiling these libraries. 
 
-Prebuilt binaries may be used **if and only if** the compiler and architecture such as 32-bit or 64-bit are the same. 
+Here are some examples (many more options besides these) of compilers for each OS:
+* Windows
+    * Visual Studio (MSVC) 2015 x86 (32-bit)
+    * Visual Studio (MSVC) 2015 x64 (64-bit)
+    * MinGW 32-bit
+    * MinGW 64-bit
+* Linux
+    * GCC 32-bit
+    * GCC 64-bit
+* Mac OS X
+    * clang 32-bit
+    * clang 64-bit
 
-We will build the following libraries:
+If prebuilt binaries are used, then there is no need to build the libraries and this guide can be skipped. Prebuilt binaries must have been built using the same compiler as you are building the application with. This means the following **must** be true:
+* Same compiler is used (MinGW, MSVC 2015, clang, GCC)
+* Same architecture is used (e.g. 32-bit or 64-bit)
+
+VisceralFatValidation requires the following external libraries:
 * Zlib 1.2.0 or greater
 * NIFTIclib 2.0.0 or greater
 * OpenCV 3.1.0 or greater
 
-Luckily, the install of each of these libraries is simple with the aid of [CMake](https://cmake.org/). This is tool that helps to build software on a variety of platforms and compilers. If you do not have CMake already, download and install the latest version before continuing. Verify that the installation came with cmake-gui. The guide will assume you have this.
+# Installing CMake
+Luckily, the installation of each of the libraries is made simple with the aid of [CMake](https://cmake.org/). This is tool that helps to build software on a variety of platforms and compilers. 
+
+If you do not have CMake already, download and install the latest version before continuing.
 
 **Note:** This process shown for compiling projects using CMake is standard regardless of the project. Therefore, if you run across projects in your future that use CMake, then the fundamentals of this guide still apply.
 
