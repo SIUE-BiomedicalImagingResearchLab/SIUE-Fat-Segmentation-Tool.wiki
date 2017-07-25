@@ -33,8 +33,11 @@ If you do not have CMake already, download and install the latest version before
 **Note:** This process shown for compiling projects using CMake is standard regardless of the project. Therefore, if you run across projects in your future that use CMake, then the fundamentals of this guide still apply.
 
 # Building zlib
-1. Download latest zlib source code from [here](http://www.zlib.net/). Extract the folder somewhere.
-2. Open cmake-gui
+1. Download latest zlib source code from [here](http://www.zlib.net/)
+2. Extract the contents of the ZIP folder to somewhere
+    * For example, I have a folder named DevelLibs in Documents for all libraries I build
+3. Open CMake if it is not already open
+    * On Windows, the application name may be cmake-gui
 3. Set the source code to the directory of the extracted source code.
 4. Select the build folder to be an empty folder where the results of the build will be contained.
   * The recommended location is the folder build within the source folder. (e.g. zlib-1.2.11/build)
@@ -56,8 +59,11 @@ If you do not have CMake already, download and install the latest version before
 11. Zlib is a common package included by project and luckily, CMake makes it extremely easy to find packages on its own. For this to work, I recommend that you add a environmental variable ZLIB_ROOT that points to where the root folder is located. CMake will search for %ZLIB_ROOT%/include, %ZLIB_ROOT%/lib, and %ZLIB_ROOT%/bin to find the package. This tip also applies to other packages commonly implemented; just define an environmental variable <LIBRARY>_ROOT and it will search for it.
 
 # Building NIFTIclib
-1. Download latest NIFTIclib source code from [here](https://github.com/addisonElliott/nifticlib). Extract the folder somewhere.
-2. Open cmake-gui
+1. Download latest NIFTIclib source code from [here](https://github.com/addisonElliott/nifticlib)
+2. Extract the contents of the ZIP folder to somewhere
+    * For example, I have a folder named DevelLibs in Documents for all libraries I build
+3. Open CMake if it is not already open
+    * On Windows, the application name may be cmake-gui
 3. Set the source code to the directory of the extracted source code.
 4. Select the build folder to be an empty folder where the results of the build will be contained.
   * The recommended location is the folder build within the source folder. (e.g. niftilib/build)
@@ -78,8 +84,11 @@ If you do not have CMake already, download and install the latest version before
   * In Visual Studio, you will open up a solution containing all of the projects that will be built. Click Build -> Build Solution. This should build the project. Afterwards, go to the INSTALL project in Visual Studio, right-click and select Build. This will install the libraries in the CMAKE_INSTALL_PREFIX.
 
 # Building OpenCV
-1. Download latest OpenCV source code from [here](https://github.com/opencv/opencv). Extract the folder somewhere.
-2. Open cmake-gui
+1. Download latest OpenCV source code from [here](https://github.com/opencv/opencv)
+2. Extract the contents of the ZIP folder to somewhere
+    * For example, I have a folder named DevelLibs in Documents for all libraries I build
+3. Open CMake if it is not already open
+    * On Windows, the application name may be cmake-gui
 3. Set the source code to the directory of the extracted source code.
 4. Select the build folder to be an empty folder where the results of the build will be contained.
   * The recommended location is the folder build within the source folder. (e.g. opencv/build)
