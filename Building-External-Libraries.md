@@ -1,3 +1,11 @@
+# Table of Contents
+* [Overview](#overview)
+* [Installing CMake](#installing-cmake)
+* [Building zlib](#building-zlib)
+* [Building NIFTIclib](#building-nifticlib)
+* [Building OpenCV](#building-opencv)
+* [Output of Build](#output-of-build)
+
 # Overview
 This guide will explain how to install the required external libraries necessary to build VisceralFatValidation. Qt Creator is a development framework that **utilizes** the compiler to compile the application. Thus, it is important to know what compiler Qt Creator is using to build the application so the libraries can be *built with the same compiler*.
 
