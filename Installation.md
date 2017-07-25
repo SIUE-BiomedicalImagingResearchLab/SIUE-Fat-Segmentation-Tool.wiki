@@ -3,7 +3,6 @@
 * [Installing on Windows (Installer)](#installing-on-windows-installer)
 * [Installing on Windows (Manually)](#installing-on-windows-manually)
 * [Installing on Mac OSX](#installing-on-mac-osx)
-* [Notes](#notes)
 
 # Download ([Click Here](https://github.com/addisonElliott/VisceralFatValidation/releases/))
 On the downloads page, find the newest released version of the program (the releases on the page are ordered from newest to oldest) and select the binaries for your OS.
@@ -46,8 +45,3 @@ where
 2. From within the Finder, drag the "VisceralFatValidation" application to the Applications folder.
 3. Finally run the VisceralFatValidation program by navigating to the Applications folder and clicking the executable
     **Note:** One quick way of doing this is clicking the magnifying glass in the upper-right hand corner and typing in VisceralFatValidation. This should automatically find it in your applications folder.
-
-# Notes
-Currently, the Mac OSX binary does not work correctly. I am working on fixing this issue.
-
-In the future, an installer will be used to handle all of this tedious work for the user.
