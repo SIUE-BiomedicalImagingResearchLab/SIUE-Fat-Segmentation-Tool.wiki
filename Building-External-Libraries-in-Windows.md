@@ -34,28 +34,61 @@ If you do not have CMake already, download and install the latest version before
 
 # Building zlib
 1. Download latest zlib source code from [here](http://www.zlib.net/)
+
+    ![Zlib Download Page](https://github.com/addisonElliott/VisceralFatValidation/blob/master/wiki_images/7.png)
 2. Extract the contents of the ZIP folder to somewhere
-    * For example, I have a folder named DevelLibs in Documents for all libraries I build
+    + For example, I have a folder named DevelLibs in Documents for all libraries I build
 3. Open CMake if it is not already open
     * On Windows, the application name may be cmake-gui
-3. Set the source code to the directory of the extracted source code.
-4. Select the build folder to be an empty folder where the results of the build will be contained.
-  * The recommended location is the folder build within the source folder. (e.g. zlib-1.2.11/build)
+4. Set the source code directory to the location of the extracted source code from Step 1
+5. Set the build directory to an empty folder where the binaries will be built
+    * Typical location is the folder 'build' within the source folder (e.g. zlib-1.2.11/build)
+
+    ![Zlib CMake](https://github.com/addisonElliott/VisceralFatValidation/blob/master/wiki_images/8.png)
 5. Click Configure
-  * __Note:__ A message box may appear asking if you want to create the build directory. Select Yes.
-6. Next, a dialog box should appear requesting the desired generator to use to build the library. Select the compiler you want to use to build this library. The appropriate compiler was discussed above.
-  * Visual Studio has 32-bit and 64-bit compilers so make sure to select the desired one. (Win64 is for 64-bit)
-7. If everything was successful, then you should have a bunch of red background items in a list. These are the configuration options for building the application. Many of these can be left untouched but I will cover the more common ones you should check.
-  * INSTALL_* - This specifies the directories which the respective data will be installed.
-8. Once the configuration values are set to desired values, click Configure again to finalize any changes.
-9. Click Generate and this will create the project that is used to make the libraries.
-10. This part is compiler specific but I will give a general outline of what needs to be done.
-  * In Cygwin, MinGW, and GCC compilers, you will redirect to the build directory and run these commands:
-  ```
-  make
-  make install  (Installs in INSTALL_* directories)
-  ```
-  * In Visual Studio, you will open up a solution containing all of the projects that will be built. Click Build -> Build Solution. This should build the project. Afterwards, go to the INSTALL project in Visual Studio, right-click and select Build. This will install the libraries in the location specified (INSTALL_* directories).
+    * __Note:__ A message box may appear asking if you want to create the build directory. Select Yes
+6. Next, a dialog box should appear requesting the desired generator to use to build the library. Select the compiler you want to use to build this library. The appropriate compiler was discussed above
+    * For OS X and Linux, set to Unix Makefiles
+    * For Windows, select the compiler you want to use to build the library
+        * Visual Studio has 32-bit and 64-bit compilers so make sure to select the desired one (Win64 is for 64-bit)
+
+    ![Zlib CMake](https://github.com/addisonElliott/VisceralFatValidation/blob/master/wiki_images/9.png)
+7. If everything was successful, then you should have a bunch of red background items in a list. The first time you configure the build, the options will appear red to signify they are new and need to be reviewed. These are the configuration options for building the application. Many of these can be left untouched but I will cover the more common ones you should check
+    * INSTALL_\* - This specifies the directories which the respective data will be installed
+        * __For Windows, it is usually best to set this to be in the build directory__
+        * __For Linux/OSX, this should be located in /usr/local/{bin/lib/include}__
+8. Once the configuration values are set to desired values, click Configure again to finalize any changes
+
+    ![Zlib CMake](https://github.com/addisonElliott/VisceralFatValidation/blob/master/wiki_images/10.png)
+9. Click Generate and this will create the project that is used to make the libraries
+
+    ![Zlib CMake](https://github.com/addisonElliott/VisceralFatValidation/blob/master/wiki_images/11.png)
+10. This part is compiler specific but I will give a general outline of what needs to be done. CMake generated a build file depending on your selected compiler and now the goal is to use that build file to generate the binaries
+    * If building on OS X or Linux or using MinGW on Windows, you will need to open a terminal window and go to the build directory (using __cd__). Afterwards, run the following commands
+
+        With sudo (used on OS X and some distributions of Linux)
+        ```
+        sudo make
+        sudo make install
+        ```
+
+        Without sudo
+        ```
+        make
+        make install
+        ```
+
+        Make generates the binaries and the install command will then install them in the specified directories (INSTALL_* directories)
+
+        It may be necessary to prefix the commands with __sudo__ depending on your OS for permission reasons
+
+    * If building on Windows with Visual Studio, go to the build directory and open the project solution file (.sln) in Visual Studio
+        * Click Build -> Build Solution. This should build the project
+        * Afterwards, go to the INSTALL project in Visual Studio, right-click and select Build
+        * This will install the libraries in the location specified (INSTALL_* directories)
+
+    ![Zlib CMake](https://github.com/addisonElliott/VisceralFatValidation/blob/master/wiki_images/12.png)
+    ![Zlib CMake](https://github.com/addisonElliott/VisceralFatValidation/blob/master/wiki_images/13.png)
 11. Zlib is a common package included by project and luckily, CMake makes it extremely easy to find packages on its own. For this to work, I recommend that you add a environmental variable ZLIB_ROOT that points to where the root folder is located. CMake will search for %ZLIB_ROOT%/include, %ZLIB_ROOT%/lib, and %ZLIB_ROOT%/bin to find the package. This tip also applies to other packages commonly implemented; just define an environmental variable <LIBRARY>_ROOT and it will search for it.
 
 # Building NIFTIclib
@@ -64,24 +97,27 @@ If you do not have CMake already, download and install the latest version before
     * For example, I have a folder named DevelLibs in Documents for all libraries I build
 3. Open CMake if it is not already open
     * On Windows, the application name may be cmake-gui
-3. Set the source code to the directory of the extracted source code.
-4. Select the build folder to be an empty folder where the results of the build will be contained.
-  * The recommended location is the folder build within the source folder. (e.g. niftilib/build)
+4. Set the source code directory to the location of the extracted source code from Step 1
+5. Set the build directory to an empty folder where the binaries will be built
+    * Typical location is the folder 'build' within the source folder (e.g. niftilib/build)
 5. Next, a dialog box should appear requesting the desired generator to use to build the library. Select the compiler you want to use to build this library. 
-  * Visual Studio has 32-bit and 64-bit compilers so make sure to select the desired one. (Win64 is for 64-bit) 
+    * Visual Studio has 32-bit and 64-bit compilers so make sure to select the desired one. (Win64 is for 64-bit) 
+[14]
 6. If everything was successful, then you should have a bunch of red background items in a list. These are the configuration options for building the application. Many of these can be left untouched but I will cover the more common ones you should check.
-  * BUILD_SHARED_LIBS - If checked, this creates a shared library. Otherwise, the library is linked statically.
-  * CMAKE_INSTALL_PREFIX - When compiling the library, there is usually an install phase where it will take the necessary binaries/libraries and place them in one install directory. This provides a clean directory with just the necessary items from the build. Change this to the location where you would like to keep that information.
-  * ZLIB_INCLUDE_DIR and ZLIB_LIBRARY_DEBUG or ZLIB_LIBRARY_RELEASE - Zlib is a third-party library very commonly used for compression of data. It is used in NIFTIclib for extracting GZ files. CMake will make an attempt to search for a Zlib library but it may be unsuccesful. You will want to make sure that the INCLUDE_DIR is set to a valid directory and that either ZLIB_LIBRARY_DEBUG or ZLIB_LIBRARY_RELEASE is set to a valid library file (file extensions: *.lib, *.so, *.a).
-7. Once the configuration values are set to desired values, click Configure again to finalize any changes. 
+    * BUILD_SHARED_LIBS - If checked, this creates a shared library. Otherwise, the library is linked statically.
+    * CMAKE_INSTALL_PREFIX - When compiling the library, there is usually an install phase where it will take the necessary binaries/libraries and place them in one install directory. This provides a clean directory with just the necessary items from the build. Change this to the location where you would like to keep that information.
+    * ZLIB_INCLUDE_DIR and ZLIB_LIBRARY_DEBUG or ZLIB_LIBRARY_RELEASE - Zlib is a third-party library very commonly used for compression of data. It is used in NIFTIclib for extracting GZ files. CMake will make an attempt to search for a Zlib library but it may be unsuccesful. You will want to make sure that the INCLUDE_DIR is set to a valid directory and that either ZLIB_LIBRARY_DEBUG or ZLIB_LIBRARY_RELEASE is set to a valid library file (file extensions: *.lib, *.so, *.a).
+[15]
+7. Once the configuration values are set to desired values, click Configure again to finalize any changes.
 8. Click Generate and this will create the project that is used to make the libraries.
+[16]
 9. This part is compiler specific but I will give a general outline of what needs to be done.
-  * In Cygwin, MinGW, and GCC compilers, you will redirect to the build directory and run these commands:
+    * In Cygwin, MinGW, and GCC compilers, you will redirect to the build directory and run these commands:
   ```
   make
   make install  (Installs in CMAKE_INSTALL_PREFIX)
   ```
-  * In Visual Studio, you will open up a solution containing all of the projects that will be built. Click Build -> Build Solution. This should build the project. Afterwards, go to the INSTALL project in Visual Studio, right-click and select Build. This will install the libraries in the CMAKE_INSTALL_PREFIX.
+    * In Visual Studio, you will open up a solution containing all of the projects that will be built. Click Build -> Build Solution. This should build the project. Afterwards, go to the INSTALL project in Visual Studio, right-click and select Build. This will install the libraries in the CMAKE_INSTALL_PREFIX.
 
 # Building OpenCV
 1. Download latest OpenCV source code from [here](https://github.com/opencv/opencv)
@@ -89,24 +125,25 @@ If you do not have CMake already, download and install the latest version before
     * For example, I have a folder named DevelLibs in Documents for all libraries I build
 3. Open CMake if it is not already open
     * On Windows, the application name may be cmake-gui
-3. Set the source code to the directory of the extracted source code.
-4. Select the build folder to be an empty folder where the results of the build will be contained.
-  * The recommended location is the folder build within the source folder. (e.g. opencv/build)
+4. Set the source code directory to the location of the extracted source code from Step 1
+5. Set the build directory to an empty folder where the binaries will be built
+    * Typical location is the folder 'build' within the source folder (e.g opencv/build)
 5. Next, a dialog box should appear requesting the desired generator to use to build the library. Select the compiler you want to use to build this library. 
-  * Visual Studio has 32-bit and 64-bit compilers so make sure to select the desired one. (Win64 is for 64-bit) 
-
-
+    * Visual Studio has 32-bit and 64-bit compilers so make sure to select the desired one. (Win64 is for 64-bit) 
+[17]
 6. If everything was successful, then you should have a bunch of red background items in a list. These are the configuration options for building the application. Many of these can be left untouched.
-  * It is advised you go through the configuration and validate that CMake found the external libraries you desire. OpenCV uses third-party libraries to speed up their code such as OpenCL, TBB, CUDA, etc. If these libraries are not found, OpenCV will still compile fine but will not have the features these libraries bring. Research the libraries and decide if you want to install them.
-7. Once the configuration values are set to desired values, click Configure again to finalize any changes. 
+    * It is advised you go through the configuration and validate that CMake found the external libraries you desire. OpenCV uses third-party libraries to speed up their code such as OpenCL, TBB, CUDA, etc. If these libraries are not found, OpenCV will still compile fine but will not have the features these libraries bring. Research the libraries and decide if you want to install them.
+[18]
+7. Once the configuration values are set to desired values, click Configure again to finalize any changes.
+[19] 
 8. Click Generate and this will create the project that is used to make the libraries.
 9. This part is compiler specific but I will give a general outline of what needs to be done.
-  * In Cygwin, MinGW, and GCC compilers, you will redirect to the build directory and run these commands:
+    * In Cygwin, MinGW, and GCC compilers, you will redirect to the build directory and run these commands:
   ```
   make
   make install
   ```
-  * In Visual Studio, you will open up a solution containing all of the projects that will be built. Click Build -> Build Solution. This should build the project. Afterwards, go to the INSTALL project in Visual Studio, right-click and select Build. This will install the libraries.
+    * In Visual Studio, you will open up a solution containing all of the projects that will be built. Click Build -> Build Solution. This should build the project. Afterwards, go to the INSTALL project in Visual Studio, right-click and select Build. This will install the libraries.
 
 For more information on installing OpenCV, visit [here]( http://docs.opencv.org/3.2.0/d5/de5/tutorial_py_setup_in_windows.html)
 
@@ -114,6 +151,6 @@ For more information on installing OpenCV, visit [here]( http://docs.opencv.org/
 You should have three things that come out of each build:
 1. Header files. These are typical in a include folder and contain .h files. This tells the compiler what functions/variables are available. The actual code or variable data is not stored within this file typically.
 2. Library files.
-  * Statically linked - This will contain the code that goes with the declarations in the header file. This code will be compiled into your application. (.so, .a)
-  * Dynamically linked - Since the code is contained in the DLLs, this is a small file that tells the linker the function/variable declarations will be in a DLL and which DLL will be needed. (.lib, .so)
+    * Statically linked - This will contain the code that goes with the declarations in the header file. This code will be compiled into your application. (.so, .a)
+    * Dynamically linked - Since the code is contained in the DLLs, this is a small file that tells the linker the function/variable declarations will be in a DLL and which DLL will be needed. (.lib, .so)
   3. DLLs (Shared linking only). If you linked the library dynamically, then DLLs should be included which contain the bulk of the library. This is where the actual code is stored. These will need to be distributed alongside your program if you use shared libraries. (.dll)
