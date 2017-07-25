@@ -220,5 +220,9 @@ You should have three things that come out of each build:
 1. Header files. These are typical in a include folder and contain .h files. This tells the compiler what functions/variables are available. The actual code or variable data is not stored within this file typically.
 2. Library files.
     * Statically linked - This will contain the code that goes with the declarations in the header file. This code will be compiled into your application. (.so, .a)
-    * Dynamically linked - Since the code is contained in the DLLs, this is a small file that tells the linker the function/variable declarations will be in a DLL and which DLL will be needed. (.lib, .so)
+    * Dynamically linked - Since the code is contained in the DLLs, this is a small file that tells the linker the function/variable declarations will be in a DLL and which DLL will be needed. (.dylib, .lib, .so)
   3. DLLs (Shared linking only). If you linked the library dynamically, then DLLs should be included which contain the bulk of the library. This is where the actual code is stored. These will need to be distributed alongside your program if you use shared libraries. (.dll)
+
+Take note of where each of these things were installed at. If on Linux or OS X, they should all be within /usr/local/{bin/lib/include}. However, on Windows, there is not a single directory to store all binaries and so you must manually keep track of them.
+
+The application uses the custom.pro file to search for the external libraries and dependencies. You must alter custom.pro to match the location of the libraries.
